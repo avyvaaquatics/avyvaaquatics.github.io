@@ -1,0 +1,460 @@
+/* ==========================================================================
+   AVYVA — 상품 데이터 + 인터랙션
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var STORE = 'https://smartstore.naver.com/avyva';
+  var KAKAO = 'https://open.kakao.com/me/AVYVA';
+
+  /* ---------- 11개 품목 (스마트스토어 등록 가이드 기준) ---------- */
+  var PRODUCTS = {
+    '01': {
+      cat: '의류',
+      name: '기본 로고티 #1 — 블랙',
+      head: '검정 한 장이면 충분합니다',
+      sub: '앞면은 로고 하나, 뒷면은 만타와 FREEDIVING. 물속과 물 밖을 같은 톤으로 잇는 기본 티셔츠.',
+      features: [
+        ['앞면 센터 로고', '가슴 중앙 ΛVYVΛ™ 로고 한 점. 어떤 하의에도 붙는 단정한 배치.'],
+        ['뒷면 만타 그래픽', '등판에 만타와 FREEDIVING 레터링. 뒤에서 보는 사람에게 브랜드를 남깁니다.'],
+        ['물놀이·일상 겸용', '수영장·바다·일상복으로 함께 입는 기준으로 소재를 잡습니다.']
+      ],
+      specs: [['컬러', '블랙'], ['사이즈', 'S~XL 예정'], ['소재', '면·폴리 혼용 예정'], ['제조', '중국 OEM']],
+      images: [
+        ['assets/img/01-1.jpg', 'AVYVA 기본 로고티 #1 블랙 앞면'],
+        ['assets/img/01-2.jpg', 'AVYVA 기본 로고티 #1 블랙 뒷면 만타 그래픽']
+      ]
+    },
+    '02': {
+      cat: '의류',
+      name: '기본 로고티 #2 — 블랙 4포즈',
+      head: '네 번의 포즈, 한 벌의 블랙',
+      sub: '같은 블랙 위에 네 가지 포즈를 나눠 담은 그래픽 티셔츠. 팀·커플·체험단 단체복으로 쓰기 좋은 구성.',
+      features: [
+        ['4포즈 그래픽', '포즈마다 다른 실루엣을 한 장에 배치. 단체로 맞춰도 서로 다른 표정.'],
+        ['인쇄 방식', 'DTF 열전사 예정. 세탁 후 크랙 여부를 샘플로 검증합니다.'],
+        ['단체 주문', '팀·강사·동호회 단위 주문을 염두에 둔 수량·사이즈 구성.']
+      ],
+      specs: [['컬러', '블랙'], ['사이즈', '샘플 확정 후 공개'], ['인쇄', 'DTF 열전사 예정'], ['제조', '중국']],
+      images: [
+        ['assets/img/02-1.jpg', 'AVYVA 기본 로고티 #2 블랙 4포즈 티셔츠'],
+        ['assets/img/02-2.jpg', 'AVYVA 기본 로고티 #2 착용 컷']
+      ]
+    },
+    '03': {
+      cat: '의류',
+      name: '그래픽 보트 파카',
+      head: '입수 전후 체온을 지키는 물놀이 파카',
+      sub: '바다·보트 위에서 햇빛과 바람을 한 번에 막는 넉넉한 후드 파카. 아쿠아라인 그래픽.',
+      features: [
+        ['보트 위 바람막이', '입수 전 바람과 물보라를 막는 겉감. 방수·발수 등급은 샘플 확정 후 기재.'],
+        ['넉넉한 후드', '후드를 뒤집어쓰고도 시야가 가리지 않는 깊이와 지퍼 위치.'],
+        ['데일리 아우터', '물놀이가 끝난 뒤 그대로 걸치고 이동하는 톤 다운 컬러.']
+      ],
+      specs: [['사이즈', '유니섹스'], ['소재', '방수·발수 겉감 (등급 확정 예정)'], ['그래픽', '아쿠아라인'], ['제조', '중국']],
+      images: [
+        ['assets/img/03-1.jpg', 'AVYVA 그래픽 보트 파카 뒷면을 입고 이동하는 모습']
+      ]
+    },
+    '04': {
+      cat: '모자·비니',
+      name: '코듀로이 6패널 볼캡',
+      head: '물놀이 끝나고 쓰는 모자',
+      sub: '6패널 코듀로이 볼캡. 앞면과 뒷면에 로고와 만타를 나눠 넣어 어느 쪽에서 봐도 브랜드가 남습니다.',
+      features: [
+        ['6패널 코듀로이', '골이 살아 있는 원단으로 형태가 무너지지 않는 클래식 6패널.'],
+        ['앞·뒤 로고', '앞면 로고 자수/프린트, 뒷면 만타 그래픽. 네 가지 색상.'],
+        ['사이즈 조절', '뒤 스트랩으로 머리둘레 조절.']
+      ],
+      specs: [['컬러', '4색'], ['사이즈', '프리 (스트랩 조절식)'], ['소재', '코듀로이'], ['제조', '중국']],
+      images: [
+        ['assets/img/04-1.jpg', 'AVYVA 코듀로이 6패널 볼캡 앞면 로고'],
+        ['assets/img/04-2.jpg', 'AVYVA 코듀로이 6패널 볼캡 뒷면 만타 그래픽'],
+        ['assets/img/04-3.jpg', 'AVYVA 코듀로이 6패널 볼캡 뒷면 스트랩']
+      ]
+    },
+    '05': {
+      cat: '모자·비니',
+      name: '자카드 니트 비니',
+      head: '파도 문양을 짠 자카드 니트 비니',
+      sub: '물결 패턴을 자카드로 짜 넣은 니트 비니. 수영장에서 나온 뒤 머리를 덮는 가장 단정한 방법.',
+      features: [
+        ['자카드 직조', '프린트가 아닌 직조 문양. 늘어나고 접혀도 문양이 깨지지 않습니다.'],
+        ['속건 목표 소재', '물 비흡수·속건 사양을 목표로 원사를 확정 중입니다.'],
+        ['사계절 착용', '두께를 과하게 올리지 않아 실내 수영장·야외 모두 대응.']
+      ],
+      specs: [['문양', '자카드 웨이브'], ['소재', '아크릴·울 혼용 예정'], ['사이즈', '프리'], ['제조', '중국']],
+      images: [
+        ['assets/img/05-1.jpg', 'AVYVA 자카드 니트 비니 파도 문양']
+      ]
+    },
+    '06': {
+      cat: '수영모·후드',
+      name: '고양이귀 오픈이어 다이빙 후드',
+      head: '귀는 살리고, 물은 막고',
+      sub: '고양이 귀를 살린 오픈이어 다이빙 후드. 귀를 덮지 않아 압력 평형이 편합니다.',
+      features: [
+        ['오픈이어 구조', '귀를 완전히 덮지 않는 개구부로 이퀄라이징이 수월합니다.'],
+        ['후드 이음선', '이마·턱선에 닿는 이음선을 줄인 재단.'],
+        ['아쿠아 민트', '브랜드 시그니처 컬러. 수트·마스크와 톤이 이어집니다.']
+      ],
+      specs: [['컬러', '아쿠아 민트'], ['소재', '네오프렌 (두께 확정 예정)'], ['사이즈', '샘플 확정 후 공개'], ['구조', '오픈이어']],
+      images: [
+        ['assets/img/06-1.jpg', 'AVYVA 고양이귀 오픈이어 다이빙 후드 착용 모습']
+      ]
+    },
+    '07': {
+      cat: '수영모·후드',
+      name: '3D 리본 실리콘 수영모',
+      head: '리본 하나로 머리카락까지',
+      sub: '입체 리본 장식과 턱끈 버클을 붙인 실리콘 수영모. 흘러내리는 머리카락을 묶어 두는 구성.',
+      features: [
+        ['3D 리본 몰드', '성형으로 입체감을 살린 리본. 눌려도 형태가 돌아옵니다.'],
+        ['턱끈 버클', '턱 아래로 고정하는 버클로 입수·회전 시 밀림을 줄입니다.'],
+        ['실리콘 재질', '두께·경도는 샘플로 조정합니다. 머리에 남는 압박감을 줄이는 방향.']
+      ],
+      specs: [['소재', '실리콘'], ['사이즈', '성인 프리'], ['구성', '3D 리본 + 턱끈 버클'], ['제조', '중국']],
+      images: [
+        ['assets/img/07-1.jpg', 'AVYVA 3D 리본 실리콘 수영모 착용 모습']
+      ]
+    },
+    '08': {
+      cat: '장비·백팩',
+      name: '마카롱 투명 프리다이빙 마스크',
+      head: '마카롱 컬러의 투명 렌즈 마스크',
+      sub: '맑은 렌즈와 파스텔 프레임을 맞춘 프리다이빙 마스크. 얼굴에 얹는 순간이 사진이 됩니다.',
+      features: [
+        ['투명 렌즈', '시야를 흐리지 않는 클리어 렌즈. 렌즈 소재·코팅은 샘플 확정 후 기재.'],
+        ['로우 볼륨', '들숨에 남는 공기(데드 스페이스)를 줄이는 저용적 설계 방향.'],
+        ['소프트 스커트', '얼굴선을 따라 붙는 실리콘 스커트. 압박 자국을 줄이는 두께로 조정.']
+      ],
+      specs: [['렌즈', '클리어'], ['프레임·스커트', '실리콘'], ['컬러', '마카롱 톤'], ['제조', '중국']],
+      note: '마스크 이미지는 시안이며 실제 색상·렌즈는 샘플 확정 후 교체됩니다. 안전확인(KC) 대상 여부는 공급사 인증서 확인 후 고지합니다.',
+      images: [
+        ['assets/img/08-1.jpg', 'AVYVA 마카롱 투명 프리다이빙 마스크']
+      ]
+    },
+    '09': {
+      cat: '장비·백팩',
+      name: '롱핀 메쉬 백팩',
+      head: '롱핀을 등에, 모래는 밖으로',
+      sub: '메쉬 바디에 롱핀을 세워 넣는 백팩. 물이 빠지고 모래는 씻겨 나갑니다.',
+      features: [
+        ['메쉬 배수', '망사 바디로 물이 바로 빠지고 통풍이 됩니다. 젖은 장비 그대로 수납.'],
+        ['롱핀 수납', '롱핀을 세워 고정하는 세로 수납. 스트랩으로 흔들림을 줄입니다.'],
+        ['백팩 스트랩', '양어깨 스트랩으로 먼 주차장·계단을 손을 비우고 이동.']
+      ],
+      specs: [['소재', '메쉬·폴리'], ['수납', '롱핀 세로 수납'], ['컬러', '핑크·비치'], ['제조', '중국']],
+      images: [
+        ['assets/img/09-1.jpg', 'AVYVA 롱핀 메쉬 백팩을 메고 해변을 걷는 모습']
+      ]
+    },
+    '10': {
+      cat: '액세서리',
+      name: '네오프렌 마스크 스트랩 패드',
+      head: '뒤통수의 자국, 이제 안녕',
+      sub: '마스크 스트랩이 뒤통수를 파고들지 않도록 받쳐 주는 네오프렌 패드. 18cm 테이퍼 구조.',
+      features: [
+        ['네오프렌 2겹', '2~3mm 네오프렌을 두 겹으로 겹쳐 압력을 넓게 나눕니다.'],
+        ['중앙 코드락', '스트랩 두 끝이 중앙 구멍으로 나와 2구 코드락 하나로 길이 조절.'],
+        ['테이퍼 형태', '가운데 폭 5.5cm, 양끝 개구 1.2cm의 타원형. 머리 곡선을 따라 붙습니다.']
+      ],
+      specs: [
+        ['소재', '네오프렌 2~3mm 2겹'],
+        ['크기', '길이 18cm · 중앙 폭 5.5cm · 양끝 개구 1.2cm'],
+        ['부자재', '3mm 번지줄 + 2구 코드락 1개'],
+        ['제조', '중국 OEM']
+      ],
+      note: '실제 제품에는 ΛVYVΛ™ 라벨이 적용됩니다.',
+      images: [
+        ['assets/img/10-1.jpg', 'AVYVA 네오프렌 마스크 스트랩 패드와 번지줄·코드락 디테일']
+      ]
+    },
+    '11': {
+      cat: '액세서리',
+      name: '아쿠아 산호·진주 태슬 헤어핀',
+      head: '물속에서도 흘러내리지 않는 머리핀',
+      sub: '산호와 진주 태슬을 매단 헤어핀. 수영모 위·아래 어디에 꽂아도 물의 색과 어울립니다.',
+      features: [
+        ['산호 모티프', '아쿠아 산호 형태를 그대로 살린 장식. 물빛과 같은 톤.'],
+        ['진주 태슬', '움직일 때 흔들리는 진주 태슬. 사진에서 머리 라인이 살아납니다.'],
+        ['물놀이 대응', '염분·염소 노출 기준으로 방수·부식 방지 마감을 샘플 검증 중입니다.']
+      ],
+      specs: [['소재', '합성수지·비즈'], ['컬러', '아쿠아 산호·진주'], ['사이즈', '샘플 확정 후 공개'], ['제조', '중국']],
+      images: [
+        ['assets/img/11-1.jpg', 'AVYVA 아쿠아 산호·진주 태슬 헤어핀을 꽂은 모습']
+      ]
+    }
+  };
+
+  var $  = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* ---------- 헤더 ---------- */
+  var header = $('#header');
+  var onScroll = function () {
+    if (window.scrollY > 40) header.classList.add('is-stuck');
+    else header.classList.remove('is-stuck');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- 모바일 메뉴 ---------- */
+  var burger = $('#burger');
+  var mnav = $('#mnav');
+  function setMenu(open) {
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    mnav.classList.toggle('is-open', open);
+    mnav.setAttribute('aria-hidden', String(!open));
+    document.body.classList.toggle('is-locked', open);
+  }
+  burger.addEventListener('click', function () {
+    setMenu(burger.getAttribute('aria-expanded') !== 'true');
+  });
+  $$('#mnav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 900 && mnav.classList.contains('is-open')) setMenu(false);
+  });
+
+  /* ---------- 필터 ---------- */
+  var chips = $$('.chip');
+  var cards = $$('.card');
+  var empty = $('#gridEmpty');
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var f = chip.dataset.filter;
+      chips.forEach(function (c) {
+        var on = c === chip;
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', String(on));
+      });
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = f === 'all' || card.dataset.cat === f;
+        card.classList.toggle('is-hidden', !match);
+        if (match) shown++;
+      });
+      empty.hidden = shown !== 0;
+    });
+  });
+
+  /* ---------- 등장 애니메이션 ---------- */
+  var revealTargets = $$('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealTargets.forEach(function (el, i) {
+      if (el.classList.contains('card')) el.style.setProperty('--d', String(i % 3));
+      io.observe(el);
+    });
+  } else {
+    revealTargets.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---------- 모달 ---------- */
+  var modal   = $('#modal');
+  var panel   = $('.modal__panel', modal);
+  var elImg   = $('#mImg');
+  var elThumbs= $('#mThumbs');
+  var elCount = $('#mCount');
+  var elPrev  = $('#mPrev');
+  var elNext  = $('#mNext');
+  var elCat   = $('#mCat');
+  var elTitle = $('#mTitle');
+  var elHead  = $('#mHead');
+  var elSub   = $('#mSub');
+  var elFeat  = $('#mFeatures');
+  var elSpecs = $('#mSpecs');
+  var elNote  = $('#mNote');
+  var elInfo  = $('#mInfo');
+
+  var current = null;      // { product, index }
+  var lastFocus = null;
+  var navHistory = false;  // pushState 로 열렸는지
+
+  function renderGallery() {
+    var imgs = current.product.images;
+    elThumbs.innerHTML = '';
+    imgs.forEach(function (im, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', (i + 1) + '번째 이미지 보기');
+      var t = document.createElement('img');
+      t.src = im[0]; t.alt = ''; t.loading = 'lazy';
+      b.appendChild(t);
+      b.addEventListener('click', function () { showImage(i); });
+      elThumbs.appendChild(b);
+    });
+    elPrev.hidden = elNext.hidden = imgs.length < 2;
+    showImage(0);
+  }
+
+  function showImage(i) {
+    var imgs = current.product.images;
+    if (!imgs.length) return;
+    current.index = (i + imgs.length) % imgs.length;
+    var data = imgs[current.index];
+    elImg.classList.remove('is-loaded');
+    elImg.onload = function () { elImg.classList.add('is-loaded'); };
+    elImg.src = data[0];
+    elImg.alt = data[1];
+    if (elImg.complete) elImg.classList.add('is-loaded');
+    elCount.textContent = (current.index + 1) + ' / ' + imgs.length;
+    $$('button', elThumbs).forEach(function (b, n) {
+      b.classList.toggle('is-on', n === current.index);
+    });
+  }
+
+  function fill(id) {
+    var p = PRODUCTS[id];
+
+    elCat.textContent = p.cat;
+    elTitle.textContent = p.name;
+    elHead.textContent = p.head;
+    elSub.textContent = p.sub;
+
+    elFeat.innerHTML = '';
+    p.features.forEach(function (f, i) {
+      var li = document.createElement('li');
+      var n = document.createElement('span');
+      n.className = 'n';
+      n.textContent = ('0' + (i + 1));
+      var box = document.createElement('div');
+      var h = document.createElement('strong');
+      h.textContent = f[0];
+      var d = document.createElement('p');
+      d.textContent = f[1];
+      box.appendChild(h); box.appendChild(d);
+      li.appendChild(n); li.appendChild(box);
+      elFeat.appendChild(li);
+    });
+
+    elSpecs.innerHTML = '';
+    p.specs.forEach(function (s) {
+      var dt = document.createElement('dt');
+      dt.textContent = s[0];
+      var dd = document.createElement('dd');
+      dd.textContent = s[1];
+      elSpecs.appendChild(dt); elSpecs.appendChild(dd);
+    });
+
+    if (p.note) { elNote.textContent = p.note; elNote.hidden = false; }
+    else { elNote.hidden = true; }
+
+    current = { id: id, product: p, index: 0 };
+    renderGallery();
+  }
+
+  function openModal(id, opts) {
+    if (!PRODUCTS[id]) return;
+    opts = opts || {};
+    lastFocus = document.activeElement;
+    fill(id);
+    elInfo.scrollTop = 0;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-locked');
+    setMenu(false);
+    setTimeout(function () { $('.modal__close', modal).focus(); }, 60);
+
+    if (!opts.silent) {
+      try {
+        history.pushState({ piece: id }, '', '#piece-' + id);
+        navHistory = true;
+      } catch (e) { /* file:// 등 */ }
+    }
+  }
+
+  function closeModal(fromPop) {
+    if (!modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('is-locked');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+
+    if (!fromPop) {
+      if (navHistory && history.state && history.state.piece) {
+        navHistory = false;
+        history.back();
+        return;
+      }
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      navHistory = false;
+    }
+  }
+
+  $$('[data-open]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
+      ev.preventDefault();
+      openModal(a.dataset.open, {});
+    });
+  });
+
+  $$('[data-close]', modal).forEach(function (el) {
+    el.addEventListener('click', function () { closeModal(false); });
+  });
+
+  elPrev.addEventListener('click', function () { showImage(current.index - 1); });
+  elNext.addEventListener('click', function () { showImage(current.index + 1); });
+
+  /* 키보드 */
+  document.addEventListener('keydown', function (e) {
+    var open = modal.classList.contains('is-open');
+    if (e.key === 'Escape') {
+      if (open) { e.preventDefault(); closeModal(false); }
+      else if (mnav.classList.contains('is-open')) setMenu(false);
+      return;
+    }
+    if (!open) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); showImage(current.index + 1); }
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); showImage(current.index - 1); }
+    if (e.key === 'Tab') {
+      // 포커스 가둠
+      var f = $$('a[href], button:not([hidden]), [tabindex]:not([tabindex="-1"])', panel)
+        .filter(function (el) { return el.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* 스와이프 (모바일 갤러리) */
+  var sx = null;
+  var stage = $('.gallery__stage', modal);
+  stage.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) return;
+    sx = e.touches[0].clientX;
+  }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (sx === null || !current) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 46 && current.product.images.length > 1) {
+      showImage(current.index + (dx < 0 ? 1 : -1));
+    }
+    sx = null;
+  }, { passive: true });
+
+  /* 뒤로가기 */
+  window.addEventListener('popstate', function () {
+    if (modal.classList.contains('is-open')) closeModal(true);
+  });
+
+  /* 딥링크 #piece-01 */
+  (function deepLink() {
+    var m = /^#piece-(\d{2})$/.exec(location.hash || '');
+    if (m && PRODUCTS[m[1]]) {
+      openModal(m[1], { silent: true });
+      try { history.replaceState({ piece: m[1] }, '', location.hash); navHistory = true; } catch (e) {}
+    }
+  })();
+})();
