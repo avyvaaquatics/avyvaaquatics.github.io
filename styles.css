@@ -627,7 +627,7 @@ svg{ display:block; }
 /* ---------- 반응형 ---------- */
 @media (max-width: 1080px){
   .story__grid{ grid-template-columns:1fr; gap:48px; }
-  .story__visual{ position:static; max-width:560px; }
+  .story__visual{ position:static; max-width:560px; margin-inline:auto; }
   .grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
   .section-head__row{ grid-template-columns:1fr; gap:20px; }
   .section-head__sub{ max-width:560px; }
@@ -641,7 +641,7 @@ svg{ display:block; }
   .hero{ min-height:auto; padding:calc(var(--header-h) + 56px) 0 76px; }
   .hero__title{ font-size:clamp(42px, 11vw, 72px); }
   .hero__meta{ margin-top:38px; }
-  .hero__figure{ max-width:520px; justify-self:start; }
+  .hero__figure{ max-width:520px; justify-self:center; }
   .hero__scroll{ display:none; }
   .modal{ padding:0; }
   .modal__panel{
