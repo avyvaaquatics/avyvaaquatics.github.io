@@ -140,7 +140,9 @@
       specs: [['렌즈', '클리어'], ['프레임·스커트', '실리콘'], ['컬러', '마카롱 톤'], ['제조', '중국']],
       note: '마스크 이미지는 시안이며 실제 색상·렌즈는 샘플 확정 후 교체됩니다. 안전확인(KC) 대상 여부는 공급사 인증서 확인 후 고지합니다.',
       images: [
-        ['assets/img/08-1.jpg', 'AVYVA 마카롱 투명 프리다이빙 마스크']
+        ['assets/img/08-1.jpg', 'AVYVA 마카롱 투명 프리다이빙 마스크'],
+        ['assets/img/08-mask-elastic-strap.jpg', 'AVYVA 프리다이빙 마스크와 아쿠아 민트 엘라스틱 스트랩'],
+        ['assets/img/08-mask-elastic-spec.jpg', 'AVYVA 25mm 엘라스틱 스트랩 아쿠아 민트 파도·만타 사양']
       ]
     },
     '09': {
@@ -176,7 +178,9 @@
       ],
       note: '실제 제품에는 ΛVYVΛ™ 라벨이 적용됩니다.',
       images: [
-        ['assets/img/10-1.jpg', 'AVYVA 네오프렌 마스크 스트랩 패드와 번지줄·코드락 디테일']
+        ['assets/img/10-1.jpg', 'AVYVA 네오프렌 마스크 스트랩 패드와 번지줄·코드락 디테일'],
+        ['assets/img/08-mask-elastic-strap.jpg', 'AVYVA 프리다이빙 마스크용 아쿠아 민트 일체형 엘라스틱 스트랩'],
+        ['assets/img/08-mask-elastic-spec.jpg', 'AVYVA 25mm 엘라스틱 스트랩 아쿠아 민트 파도·만타 도안 사양']
       ]
     },
     '11': {
