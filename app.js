@@ -43,21 +43,6 @@
         ['assets/img/02-2.jpg', 'AVYVA 기본 로고티 #2 착용 컷']
       ]
     },
-    '03': {
-      cat: '후드·점퍼·코트',
-      name: '그래픽 보트 파카',
-      head: '입수 전후 체온을 지키는 물놀이 파카',
-      sub: '바다·보트 위에서 햇빛과 바람을 한 번에 막는 넉넉한 후드 파카. 아쿠아라인 그래픽.',
-      features: [
-        ['보트 위 바람막이', '입수 전 바람과 물보라를 막는 겉감. 방수·발수 등급은 샘플 확정 후 기재.'],
-        ['넉넉한 후드', '후드를 뒤집어쓰고도 시야가 가리지 않는 깊이와 지퍼 위치.'],
-        ['데일리 아우터', '물놀이가 끝난 뒤 그대로 걸치고 이동하는 톤 다운 컬러.']
-      ],
-      specs: [['사이즈', '유니섹스'], ['소재', '방수·발수 겉감 (등급 확정 예정)'], ['그래픽', '아쿠아라인'], ['제조', '중국']],
-      images: [
-        ['assets/img/03-1.jpg', 'AVYVA 그래픽 보트 파카 뒷면을 입고 이동하는 모습']
-      ]
-    },
     '04': {
       cat: '모자·비니',
       name: '코듀로이 6패널 볼캡',
@@ -501,6 +486,7 @@
   /* ---------- 필터 ---------- */
   var chips = $$('.chip');
   var cards = $$('.card');
+  var groups = $$('.grid__group');
   var empty = $('#gridEmpty');
 
   chips.forEach(function (chip) {
@@ -516,6 +502,10 @@
         var match = f === 'all' || card.dataset.cat === f;
         card.classList.toggle('is-hidden', !match);
         if (match) shown++;
+      });
+      groups.forEach(function (g) {
+        var match = f === 'all' || g.dataset.cat === f;
+        g.classList.toggle('is-hidden', !match);
       });
       empty.hidden = shown !== 0;
     });

@@ -756,6 +756,24 @@ svg{ display:block; }
 
 .grid__empty{ margin:40px 0 0; font-size:14px; color:var(--muted); }
 
+.grid__group{
+  grid-column:1 / -1;
+  display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+  padding:32px 0 12px;
+  border-bottom:1px solid var(--mint-line-ink);
+  margin-bottom:4px;
+}
+.grid__group:first-child{ padding-top:8px; }
+.grid__group.is-hidden{ display:none; }
+.grid__group-title{
+  margin:0; font-size:clamp(18px, 2.2vw, 24px); font-weight:800;
+  color:var(--mint-ink); letter-spacing:-.02em;
+}
+.grid__group-count{
+  font-size:12px; font-weight:600; letter-spacing:.12em;
+  color:var(--muted); text-transform:uppercase;
+}
+
 /* 카톡 안내 타일 (그리드 마지막 칸) */
 .note-tile{
   aspect-ratio:4/5;
