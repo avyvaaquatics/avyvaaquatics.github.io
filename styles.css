@@ -254,6 +254,20 @@ svg{ display:block; }
 }
 
 .hero__copy{ max-width:560px; }
+/* 다이버 Y 워드마크 — 타이틀 위 브랜드 락업 */
+.hero__mark{
+  display:block;
+  width:clamp(158px, 16.5vw, 220px);
+  height:auto;
+  margin:0 0 clamp(20px, 2.6vw, 30px);
+  opacity:.95;
+  filter:
+    drop-shadow(0 0 18px rgba(143,231,221,.34))
+    drop-shadow(0 0 54px rgba(143,231,221,.16));
+}
+@media (max-width: 900px){
+  .hero__mark{ width:clamp(142px, 34vw, 180px); margin-bottom:20px; }
+}
 .hero__title{
   margin:0 0 28px;
   font-size:clamp(46px, 6.6vw, 104px);
