@@ -3,7 +3,7 @@
 프리다이빙 · 서프 & 다이브 · 아쿠아틱스 브랜드 **AVYVA(아비바, ΛVYVΛ™)** 공식 홈페이지.
 순수 HTML / CSS / JavaScript 정적 사이트로, GitHub Pages에 그대로 배포됩니다.
 
-- 라이브: https://avyvaaquatics.github.io/avyvaofficial/
+- 라이브: https://avyvaaquatics.github.io/
 - 스마트스토어: https://smartstore.naver.com/avyva
 - 인스타그램: https://www.instagram.com/avyva.official/
 - 카카오톡: https://open.kakao.com/me/AVYVA
