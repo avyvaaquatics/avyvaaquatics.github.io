@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # AVYVA 홈페이지 — GitHub Pages 배포 스크립트
-# 사용법: tools/deploy.sh [저장소이름]   (기본값 avyva)
+# 사용법: tools/deploy.sh [저장소이름]   (기본값 avyvaofficial)
 #
-# 전제: github.com/hanjaecheon7-dotcom 계정에 해당 이름의 **빈 공개 저장소**가 이미 있어야 합니다.
+# 전제: github.com/avyvaaquatics 조직에 해당 이름의 **빈 공개 저장소**가 이미 있어야 합니다.
 #       (Pickle의 GitHub 연결에는 저장소 생성 권한이 없어 사용자가 한 번 만들어 주어야 합니다.)
 set -euo pipefail
-REPO="${1:-avyva}"
-OWNER="hanjaecheon7-dotcom"
+REPO="${1:-avyvaofficial}"
+OWNER="avyvaaquatics"
 cd "$(dirname "$0")/.."
 
 if ! gh repo view "$OWNER/$REPO" >/dev/null 2>&1; then
