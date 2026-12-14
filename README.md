@@ -1,9 +1,9 @@
 # AVYVA — Official Homepage
 
-프리다이빙·리조트 웨어 & 기어 브랜드 **AVYVA(아비바, ΛVYVΛ™)** 공식 홈페이지.
+프리다이빙 · 서프 & 다이브 · 아쿠아틱스 브랜드 **AVYVA(아비바, ΛVYVΛ™)** 공식 홈페이지.
 순수 HTML / CSS / JavaScript 정적 사이트로, GitHub Pages에 그대로 배포됩니다.
 
-- 라이브: https://hanjaecheon7-dotcom.github.io/avyva/
+- 라이브: https://hanjaecheon7-dotcom.github.io/AVYVA/
 - 스마트스토어: https://smartstore.naver.com/avyva
 - 인스타그램: https://www.instagram.com/avyva.official/
 - 카카오톡: https://open.kakao.com/me/AVYVA
