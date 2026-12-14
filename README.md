@@ -7,7 +7,7 @@
 - 스마트스토어: https://smartstore.naver.com/avyva
 - 인스타그램: https://www.instagram.com/avyva.official/
 - 카카오톡: https://open.kakao.com/me/AVYVA
-- 문의: avyvaoffical@gmail.com · 010-5963-8205
+- 문의: avyvaoffical@gmail.com · 카카오톡 1:1 문의
 
 ## 파일 구조
 
