@@ -175,8 +175,7 @@
       ],
       note: '실제 제품에는 ΛVYVΛ™ 라벨이 적용됩니다.',
       images: [
-        ['assets/img/10-1.jpg', 'AVYVA 네오프렌 마스크 스트랩 패드와 번지줄·코드락 디테일'],
-        ['assets/img/08-mask-elastic-strap.jpg', 'AVYVA 프리다이빙 마스크용 아쿠아 민트 일체형 엘라스틱 스트랩'],
+        ['assets/img/10-1.jpg', 'AVYVA 프리다이빙 마스크용 아쿠아 민트 일체형 엘라스틱 스트랩'],
         ['assets/img/08-mask-elastic-spec.jpg', 'AVYVA 25mm 엘라스틱 스트랩 아쿠아 민트 파도·만타 도안 사양']
       ]
     },
