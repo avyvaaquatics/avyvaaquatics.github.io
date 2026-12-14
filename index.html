@@ -88,18 +88,8 @@
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="hero__pattern" aria-hidden="true"></div>
     <div class="hero__mantas" aria-hidden="true">
-      <svg class="manta manta--1" viewBox="0 0 220 170" fill="currentColor">
-        <path d="M110 12 C104 20,97 22,94 14 C89 22,82 32,62 46 C34 64,12 72,4 82 C16 86,38 92,62 104 C84 114,98 124,106 132 L108 168 L112 168 L114 132 C122 124,136 114,158 104 C182 92,204 86,216 82 C208 72,186 64,158 46 C138 32,131 22,126 14 C123 22,116 20,110 12 Z"/>
-      </svg>
-      <svg class="manta manta--2" viewBox="0 0 220 170" fill="currentColor">
-        <path d="M110 12 C104 20,97 22,94 14 C89 22,82 32,62 46 C34 64,12 72,4 82 C16 86,38 92,62 104 C84 114,98 124,106 132 L108 168 L112 168 L114 132 C122 124,136 114,158 104 C182 92,204 86,216 82 C208 72,186 64,158 46 C138 32,131 22,126 14 C123 22,116 20,110 12 Z"/>
-      </svg>
-      <svg class="manta manta--3" viewBox="0 0 220 170" fill="currentColor">
-        <path d="M110 12 C104 20,97 22,94 14 C89 22,82 32,62 46 C34 64,12 72,4 82 C16 86,38 92,62 104 C84 114,98 124,106 132 L108 168 L112 168 L114 132 C122 124,136 114,158 104 C182 92,204 86,216 82 C208 72,186 64,158 46 C138 32,131 22,126 14 C123 22,116 20,110 12 Z"/>
-      </svg>
-      <svg class="manta manta--4" viewBox="0 0 220 170" fill="currentColor">
-        <path d="M110 12 C104 20,97 22,94 14 C89 22,82 32,62 46 C34 64,12 72,4 82 C16 86,38 92,62 104 C84 114,98 124,106 132 L108 168 L112 168 L114 132 C122 124,136 114,158 104 C182 92,204 86,216 82 C208 72,186 64,158 46 C138 32,131 22,126 14 C123 22,116 20,110 12 Z"/>
-      </svg>
+      <img class="hero__turtle hero__turtle--1" src="assets/img/hero-turtle.png" alt="">
+      <img class="hero__turtle hero__turtle--2" src="assets/img/hero-turtle.png" alt="">
     </div>
     <div class="hero__in">
       <div class="hero__copy">
@@ -185,7 +175,7 @@
 
         <dl class="facts">
           <div><dt>Pieces</dt><dd>22</dd></div>
-          <div><dt>Categories</dt><dd>05</dd></div>
+          <div><dt>Categories</dt><dd>04</dd></div>
           <div><dt>Launch</dt><dd>2026</dd></div>
         </dl>
       </div>
@@ -266,23 +256,22 @@
 
       <div class="filters" role="group" aria-label="카테고리 필터" data-reveal>
         <button class="chip is-on" data-filter="all" aria-pressed="true">전체 <span>22</span></button>
-        <button class="chip" data-filter="apparel" aria-pressed="false">의류 <span>12</span></button>
-        <button class="chip" data-filter="headwear" aria-pressed="false">모자·비니 <span>2</span></button>
-        <button class="chip" data-filter="swim" aria-pressed="false">수영모·후드 <span>2</span></button>
-        <button class="chip" data-filter="gear" aria-pressed="false">장비·백팩 <span>2</span></button>
-        <button class="chip" data-filter="acc" aria-pressed="false">액세서리 <span>4</span></button>
+        <button class="chip" data-filter="tees" aria-pressed="false">티셔츠 <span>5</span></button>
+        <button class="chip" data-filter="hoodies" aria-pressed="false">후드·코트 <span>7</span></button>
+        <button class="chip" data-filter="headwear" aria-pressed="false">모자·비니 <span>4</span></button>
+        <button class="chip" data-filter="acc" aria-pressed="false">액세서리·기어 <span>6</span></button>
       </div>
 
       <div class="grid" id="grid">
 
-        <article class="card" data-cat="apparel" data-id="01" data-reveal>
+        <article class="card" data-cat="tees" data-id="01" data-reveal>
           <a class="card__link" href="#piece-01" data-open="01">
             <div class="card__media">
               <img src="assets/img/01-card.jpg" width="720" height="900" alt="발리 보드워크에서 AVYVA 블랙 로고티와 코듀로이 볼캡을 착용한 모델" loading="lazy" decoding="async">
               <span class="badge">Coming soon</span>
             </div>
             <div class="card__body">
-              <p class="card__cat">의류</p>
+              <p class="card__cat">티셔츠</p>
               <h3 class="card__name">기본 로고티 #1 <span>— 블랙</span></h3>
               <p class="card__line">앞면 로고, 뒷면 만타. 물속과 물 밖을 잇는 기본 티셔츠.</p>
               <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
@@ -290,14 +279,14 @@
           </a>
         </article>
 
-        <article class="card" data-cat="apparel" data-id="02" data-reveal>
+        <article class="card" data-cat="tees" data-id="02" data-reveal>
           <a class="card__link" href="#piece-02" data-open="02">
             <div class="card__media">
               <img src="assets/img/02-card.jpg" width="720" height="900" alt="AVYVA 기본 로고티 #2 블랙 뒤면" loading="lazy" decoding="async">
               <span class="badge">Coming soon</span>
             </div>
             <div class="card__body">
-              <p class="card__cat">의류</p>
+              <p class="card__cat">티셔츠</p>
               <h3 class="card__name">기본 로고티 #2 <span>— 블랙 4포즈</span></h3>
               <p class="card__line">네 가지 포즈를 담은 단체복용 그래픽 티셔츠.</p>
               <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
@@ -305,16 +294,151 @@
           </a>
         </article>
 
-        <article class="card" data-cat="apparel" data-id="03" data-reveal>
+        <article class="card" data-cat="tees" data-id="20" data-reveal>
+          <a class="card__link" href="#piece-20" data-open="20">
+            <div class="card__media">
+              <img src="assets/img/20-card.jpg" width="720" height="900" alt="화이트 크레용 해마 커플 그래픽티" loading="lazy" decoding="async">
+              <span class="badge">Coming soon</span>
+            </div>
+            <div class="card__body">
+              <p class="card__cat">티셔츠</p>
+              <h3 class="card__name">크레용 해마 커플 티셔츠 — 화이트</h3>
+              <p class="card__line">코랄·민트 오일파스텔 터치의 쌍둥이 해마 그래픽티.</p>
+              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="tees" data-id="21" data-reveal>
+          <a class="card__link" href="#piece-21" data-open="21">
+            <div class="card__media">
+              <img src="assets/img/21-card.jpg" width="720" height="900" alt="헤더 그레이 크레용 가시복어 그래픽티" loading="lazy" decoding="async">
+              <span class="badge">Coming soon</span>
+            </div>
+            <div class="card__body">
+              <p class="card__cat">티셔츠</p>
+              <h3 class="card__name">크레용 가시복어 티셔츠 — 그레이</h3>
+              <p class="card__line">따뜻한 크레용 질감으로 그린 위트 있는 가시복어 면티.</p>
+              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="tees" data-id="22" data-reveal>
+          <a class="card__link" href="#piece-22" data-open="22">
+            <div class="card__media">
+              <img src="assets/img/22-card.jpg" width="720" height="900" alt="워시드 블랙 크레용 노랑 거북복어 그래픽티" loading="lazy" decoding="async">
+              <span class="badge">Coming soon</span>
+            </div>
+            <div class="card__body">
+              <p class="card__cat">티셔츠</p>
+              <h3 class="card__name">크레용 거북복어 티셔츠 — 블랙</h3>
+              <p class="card__line">피그먼트 블랙 위 아쿠아 민트 해초와 옐로우 거북복어.</p>
+              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="hoodies" data-id="03" data-reveal>
           <a class="card__link" href="#piece-03" data-open="03">
             <div class="card__media">
               <img src="assets/img/03-card.jpg" width="720" height="900" alt="AVYVA 그래픽 보트 파카를 입은 모습" loading="lazy" decoding="async">
               <span class="badge">Coming soon</span>
             </div>
             <div class="card__body">
-              <p class="card__cat">의류</p>
+              <p class="card__cat">후드·코트</p>
               <h3 class="card__name">그래픽 보트 파카</h3>
               <p class="card__line">입수 전후 체온을 지키는 물놀이 파카.</p>
+              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="hoodies" data-id="14" data-reveal>
+          <a class="card__link" href="#piece-14" data-open="14">
+            <div class="card__media">
+              <img src="assets/img/14-card.jpg" width="720" height="900" alt="라벤더 웨이브 자수 보트 코트를 입은 AVYVA 모델" loading="lazy" decoding="async">
+              <span class="badge">Coming soon</span>
+            </div>
+            <div class="card__body">
+              <p class="card__cat">후드·코트</p>
+              <h3 class="card__name">라벤더 웨이브 자수 보트 코트</h3>
+              <p class="card__line">바다의 조각을 퍼플 자수로 수놓은 롱 보트 코트.</p>
+              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="hoodies" data-id="15" data-reveal>
+          <a class="card__link" href="#piece-15" data-open="15">
+            <div class="card__media">
+              <img src="assets/img/15-card.jpg" width="720" height="900" alt="아쿠아 민트 코랄 자수 보트 코트를 입은 AVYVA 모델" loading="lazy" decoding="async">
+              <span class="badge">Coming soon</span>
+            </div>
+            <div class="card__body">
+              <p class="card__cat">후드·코트</p>
+              <h3 class="card__name">아쿠아 민트 코랄 자수 보트 코트</h3>
+              <p class="card__line">원단과 결을 맞춘 톤온톤 산호 자수 롱 보트 코트.</p>
+              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="hoodies" data-id="16" data-reveal>
+          <a class="card__link" href="#piece-16" data-open="16">
+            <div class="card__media">
+              <img src="assets/img/16-card.jpg" width="720" height="900" alt="딥 블랙 웨일 자수 보트 코트를 입은 AVYVA 모델" loading="lazy" decoding="async">
+              <span class="badge">Coming soon</span>
+            </div>
+            <div class="card__body">
+              <p class="card__cat">후드·코트</p>
+              <h3 class="card__name">딥 블랙 웨일 자수 보트 코트</h3>
+              <p class="card__line">두 마리 혹등고래와 태양을 입체 자수로 담은 블랙 코트.</p>
+              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="hoodies" data-id="17" data-reveal>
+          <a class="card__link" href="#piece-17" data-open="17">
+            <div class="card__media">
+              <img src="assets/img/17-card.jpg" width="720" height="900" alt="코랄 터틀 자수 보트 코트를 입은 AVYVA 모델" loading="lazy" decoding="async">
+              <span class="badge">Coming soon</span>
+            </div>
+            <div class="card__body">
+              <p class="card__cat">후드·코트</p>
+              <h3 class="card__name">코랄 터틀 자수 보트 코트</h3>
+              <p class="card__line">보태니컬 등껍질 바다거북을 수놓은 코랄 피치 보트 코트.</p>
+              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="hoodies" data-id="18" data-reveal>
+          <a class="card__link" href="#piece-18" data-open="18">
+            <div class="card__media">
+              <img src="assets/img/18-card.jpg" width="720" height="900" alt="아쿠아 민트 터틀 자수 후디를 입은 AVYVA 모델" loading="lazy" decoding="async">
+              <span class="badge">Coming soon</span>
+            </div>
+            <div class="card__body">
+              <p class="card__cat">후드·코트</p>
+              <h3 class="card__name">아쿠아 민트 터틀 자수 후디</h3>
+              <p class="card__line">물결 속 유영하는 바다거북을 3D 입체 자수로 담은 헤비 후디.</p>
+              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-cat="hoodies" data-id="19" data-reveal>
+          <a class="card__link" href="#piece-19" data-open="19">
+            <div class="card__media">
+              <img src="assets/img/19-card.jpg" width="720" height="900" alt="라일락 퍼플 터틀 자수 후디를 입은 AVYVA 모델" loading="lazy" decoding="async">
+              <span class="badge">Coming soon</span>
+            </div>
+            <div class="card__body">
+              <p class="card__cat">후드·코트</p>
+              <h3 class="card__name">라일락 퍼플 터틀 자수 후디</h3>
+              <p class="card__line">딥 플럼과 라벤더 배색 거북이 자수를 품은 오버핏 후디.</p>
               <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
             </div>
           </a>
@@ -350,14 +474,14 @@
           </a>
         </article>
 
-        <article class="card" data-cat="swim" data-id="06" data-reveal>
+        <article class="card" data-cat="headwear" data-id="06" data-reveal>
           <a class="card__link" href="#piece-06" data-open="06">
             <div class="card__media">
               <img src="assets/img/06-card.jpg" width="720" height="900" alt="AVYVA 고양이귀 오픈이어 다이빙 후드" loading="lazy" decoding="async">
               <span class="badge">Coming soon</span>
             </div>
             <div class="card__body">
-              <p class="card__cat">수영모·후드</p>
+              <p class="card__cat">모자·비니</p>
               <h3 class="card__name">고양이귀 오픈이어 다이빙 후드</h3>
               <p class="card__line">귀는 살리고 물은 막는 오픈이어 후드.</p>
               <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
@@ -365,14 +489,14 @@
           </a>
         </article>
 
-        <article class="card" data-cat="swim" data-id="07" data-reveal>
+        <article class="card" data-cat="headwear" data-id="07" data-reveal>
           <a class="card__link" href="#piece-07" data-open="07">
             <div class="card__media">
               <img src="assets/img/07-card.jpg" width="720" height="900" alt="AVYVA 3D 리본 실리콘 수영모" loading="lazy" decoding="async">
               <span class="badge">Coming soon</span>
             </div>
             <div class="card__body">
-              <p class="card__cat">수영모·후드</p>
+              <p class="card__cat">모자·비니</p>
               <h3 class="card__name">3D 리본 실리콘 수영모</h3>
               <p class="card__line">리본 하나로 머리카락까지 잡는 실리콘 수영모.</p>
               <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
@@ -380,14 +504,14 @@
           </a>
         </article>
 
-        <article class="card" data-cat="gear" data-id="08" data-reveal>
+        <article class="card" data-cat="acc" data-id="08" data-reveal>
           <a class="card__link" href="#piece-08" data-open="08">
             <div class="card__media">
               <img src="assets/img/08-card.jpg" width="720" height="900" alt="AVYVA 마카롱 투명 프리다이빙 마스크" loading="lazy" decoding="async">
               <span class="badge">Coming soon</span>
             </div>
             <div class="card__body">
-              <p class="card__cat">장비·백팩</p>
+              <p class="card__cat">액세서리·기어</p>
               <h3 class="card__name">마카롱 투명 프리다이빙 마스크</h3>
               <p class="card__line">마카롱 컬러의 투명 렌즈 프리다이빙 마스크.</p>
               <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
@@ -395,14 +519,14 @@
           </a>
         </article>
 
-        <article class="card" data-cat="gear" data-id="09" data-reveal>
+        <article class="card" data-cat="acc" data-id="09" data-reveal>
           <a class="card__link" href="#piece-09" data-open="09">
             <div class="card__media">
               <img src="assets/img/09-card.jpg" width="720" height="900" alt="AVYVA 롱핀 메쉬 백팩" loading="lazy" decoding="async">
               <span class="badge">Coming soon</span>
             </div>
             <div class="card__body">
-              <p class="card__cat">장비·백팩</p>
+              <p class="card__cat">액세서리·기어</p>
               <h3 class="card__name">롱핀 메쉬 백팩</h3>
               <p class="card__line">롱핀을 등에, 모래는 밖으로. 메쉬 백팩.</p>
               <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
@@ -417,7 +541,7 @@
               <span class="badge">Coming soon</span>
             </div>
             <div class="card__body">
-              <p class="card__cat">액세서리</p>
+              <p class="card__cat">액세서리·기어</p>
               <h3 class="card__name">네오프렌 마스크 스트랩 패드</h3>
               <p class="card__line">뒤통수의 자국을 없애는 18cm 네오프렌 패드.</p>
               <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
@@ -432,7 +556,7 @@
               <span class="badge">Coming soon</span>
             </div>
             <div class="card__body">
-              <p class="card__cat">액세서리</p>
+              <p class="card__cat">액세서리·기어</p>
               <h3 class="card__name">아쿠아 산호·진주 태슬 헤어핀</h3>
               <p class="card__line">물속에서도 흘러내리지 않는 산호·진주 헤어핀.</p>
               <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
@@ -447,7 +571,7 @@
               <span class="badge">Coming soon</span>
             </div>
             <div class="card__body">
-              <p class="card__cat">액세서리</p>
+              <p class="card__cat">액세서리·기어</p>
               <h3 class="card__name">파라코드 멀티 기어 링</h3>
               <p class="card__line">가방·장비에 바로 걸어 쓰는 다용도 파라코드 링.</p>
               <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
@@ -462,144 +586,9 @@
               <span class="badge">Coming soon</span>
             </div>
             <div class="card__body">
-              <p class="card__cat">액세서리</p>
+              <p class="card__cat">액세서리·기어</p>
               <h3 class="card__name">파라코드 핸드폰 스트랩</h3>
               <p class="card__line">아쿠아 민트·핑크 배색의 물놀이 겸용 핸드폰 고리.</p>
-              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-            </div>
-          </a>
-        </article>
-
-        <article class="card" data-cat="apparel" data-id="14" data-reveal>
-          <a class="card__link" href="#piece-14" data-open="14">
-            <div class="card__media">
-              <img src="assets/img/14-card.jpg" width="720" height="900" alt="라벤더 웨이브 자수 보트 코트를 입은 AVYVA 모델" loading="lazy" decoding="async">
-              <span class="badge">Coming soon</span>
-            </div>
-            <div class="card__body">
-              <p class="card__cat">의류</p>
-              <h3 class="card__name">라벤더 웨이브 자수 보트 코트</h3>
-              <p class="card__line">바다의 조각을 퍼플 자수로 수놓은 롱 보트 코트.</p>
-              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-            </div>
-          </a>
-        </article>
-
-        <article class="card" data-cat="apparel" data-id="15" data-reveal>
-          <a class="card__link" href="#piece-15" data-open="15">
-            <div class="card__media">
-              <img src="assets/img/15-card.jpg" width="720" height="900" alt="아쿠아 민트 코랄 자수 보트 코트를 입은 AVYVA 모델" loading="lazy" decoding="async">
-              <span class="badge">Coming soon</span>
-            </div>
-            <div class="card__body">
-              <p class="card__cat">의류</p>
-              <h3 class="card__name">아쿠아 민트 코랄 자수 보트 코트</h3>
-              <p class="card__line">원단과 결을 맞춘 톤온톤 산호 자수 롱 보트 코트.</p>
-              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-            </div>
-          </a>
-        </article>
-
-        <article class="card" data-cat="apparel" data-id="16" data-reveal>
-          <a class="card__link" href="#piece-16" data-open="16">
-            <div class="card__media">
-              <img src="assets/img/16-card.jpg" width="720" height="900" alt="딥 블랙 웨일 자수 보트 코트를 입은 AVYVA 모델" loading="lazy" decoding="async">
-              <span class="badge">Coming soon</span>
-            </div>
-            <div class="card__body">
-              <p class="card__cat">의류</p>
-              <h3 class="card__name">딥 블랙 웨일 자수 보트 코트</h3>
-              <p class="card__line">두 마리 혹등고래와 태양을 입체 자수로 담은 블랙 코트.</p>
-              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-            </div>
-          </a>
-        </article>
-
-        <article class="card" data-cat="apparel" data-id="17" data-reveal>
-          <a class="card__link" href="#piece-17" data-open="17">
-            <div class="card__media">
-              <img src="assets/img/17-card.jpg" width="720" height="900" alt="코랄 터틀 자수 보트 코트를 입은 AVYVA 모델" loading="lazy" decoding="async">
-              <span class="badge">Coming soon</span>
-            </div>
-            <div class="card__body">
-              <p class="card__cat">의류</p>
-              <h3 class="card__name">코랄 터틀 자수 보트 코트</h3>
-              <p class="card__line">보태니컬 등껍질 바다거북을 수놓은 코랄 피치 보트 코트.</p>
-              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-            </div>
-          </a>
-        </article>
-
-        <article class="card" data-cat="apparel" data-id="18" data-reveal>
-          <a class="card__link" href="#piece-18" data-open="18">
-            <div class="card__media">
-              <img src="assets/img/18-card.jpg" width="720" height="900" alt="아쿠아 민트 터틀 자수 후디를 입은 AVYVA 모델" loading="lazy" decoding="async">
-              <span class="badge">Coming soon</span>
-            </div>
-            <div class="card__body">
-              <p class="card__cat">의류</p>
-              <h3 class="card__name">아쿠아 민트 터틀 자수 후디</h3>
-              <p class="card__line">물결 속 유영하는 바다거북을 3D 입체 자수로 담은 헤비 후디.</p>
-              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-            </div>
-          </a>
-        </article>
-
-        <article class="card" data-cat="apparel" data-id="19" data-reveal>
-          <a class="card__link" href="#piece-19" data-open="19">
-            <div class="card__media">
-              <img src="assets/img/19-card.jpg" width="720" height="900" alt="라일락 퍼플 터틀 자수 후디를 입은 AVYVA 모델" loading="lazy" decoding="async">
-              <span class="badge">Coming soon</span>
-            </div>
-            <div class="card__body">
-              <p class="card__cat">의류</p>
-              <h3 class="card__name">라일락 퍼플 터틀 자수 후디</h3>
-              <p class="card__line">딥 플럼과 라벤더 배색 거북이 자수를 품은 오버핏 후디.</p>
-              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-            </div>
-          </a>
-        </article>
-
-        <article class="card" data-cat="apparel" data-id="20" data-reveal>
-          <a class="card__link" href="#piece-20" data-open="20">
-            <div class="card__media">
-              <img src="assets/img/20-card.jpg" width="720" height="900" alt="화이트 크레용 해마 커플 그래픽티" loading="lazy" decoding="async">
-              <span class="badge">Coming soon</span>
-            </div>
-            <div class="card__body">
-              <p class="card__cat">의류</p>
-              <h3 class="card__name">크레용 해마 커플 티셔츠 — 화이트</h3>
-              <p class="card__line">코랄·민트 오일파스텔 터치의 쌍둥이 해마 그래픽티.</p>
-              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-            </div>
-          </a>
-        </article>
-
-        <article class="card" data-cat="apparel" data-id="21" data-reveal>
-          <a class="card__link" href="#piece-21" data-open="21">
-            <div class="card__media">
-              <img src="assets/img/21-card.jpg" width="720" height="900" alt="헤더 그레이 크레용 가시복어 그래픽티" loading="lazy" decoding="async">
-              <span class="badge">Coming soon</span>
-            </div>
-            <div class="card__body">
-              <p class="card__cat">의류</p>
-              <h3 class="card__name">크레용 가시복어 티셔츠 — 그레이</h3>
-              <p class="card__line">따뜻한 크레용 질감으로 그린 위트 있는 가시복어 면티.</p>
-              <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-            </div>
-          </a>
-        </article>
-
-        <article class="card" data-cat="apparel" data-id="22" data-reveal>
-          <a class="card__link" href="#piece-22" data-open="22">
-            <div class="card__media">
-              <img src="assets/img/22-card.jpg" width="720" height="900" alt="워시드 블랙 크레용 노랑 거북복어 그래픽티" loading="lazy" decoding="async">
-              <span class="badge">Coming soon</span>
-            </div>
-            <div class="card__body">
-              <p class="card__cat">의류</p>
-              <h3 class="card__name">크레용 거북복어 티셔츠 — 블랙</h3>
-              <p class="card__line">피그먼트 블랙 위 아쿠아 민트 해초와 옐로우 거북복어.</p>
               <span class="card__more">자세히 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
             </div>
           </a>
