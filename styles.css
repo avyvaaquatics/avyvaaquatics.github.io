@@ -729,6 +729,11 @@ svg{ display:block; }
 }
 .card__link:hover .card__media::after{ box-shadow:inset 0 0 0 1px rgba(143,231,221,.55); }
 .card__link:hover .card__media img{ transform:scale(1.045); }
+.card__media--cycle img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  opacity:0; transition:opacity .7s ease, transform 1.1s var(--ease);
+}
+.card__media--cycle img.is-active{ opacity:1; z-index:1; }
 
 .badge{
   position:absolute; left:14px; top:14px; z-index:2;

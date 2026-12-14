@@ -785,4 +785,18 @@
       try { history.replaceState({ piece: m[1] }, '', location.hash); navHistory = true; } catch (e) {}
     }
   })();
+
+  /* 다중 컬러 카드 자동 순환 (08 마스크, 29 안경 케이스) */
+  document.querySelectorAll('.card__media--cycle').forEach(function (box, idx) {
+    var imgs = box.querySelectorAll('img');
+    if (imgs.length < 2) return;
+    var cur = 0;
+    setTimeout(function () {
+      setInterval(function () {
+        imgs[cur].classList.remove('is-active');
+        cur = (cur + 1) % imgs.length;
+        imgs[cur].classList.add('is-active');
+      }, 2400);
+    }, idx * 800);
+  });
 })();
