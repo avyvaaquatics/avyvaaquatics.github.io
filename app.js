@@ -73,6 +73,7 @@
         ['assets/img/bali-front.jpg', '발리 해변에서 AVYVA 코듀로이 6패널 볼캡을 쓰고 걷는 모델'],
         ['assets/img/04-1.jpg', 'AVYVA 코듀로이 6패널 볼캡 앞면 로고'],
         ['assets/img/04-2.jpg', 'AVYVA 코듀로이 6패널 볼캡 앞면 만타 그래픽'],
+        ['assets/img/04-4.jpg', 'AVYVA 청록 코듀로이 6패널 볼캡 정면 다이버 Y 로고'],
         ['assets/img/04-3.jpg', 'AVYVA 코듀로이 6패널 볼캡 뒷면 스트랩']
       ]
     },
