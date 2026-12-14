@@ -12,13 +12,15 @@
 ## 파일 구조
 
 ```
-index.html          페이지 전체 (히어로 · 스토리 · 컬렉션 11품목 · 문의)
+index.html          페이지 전체 (히어로 · 스토리 · 에디토리얼 · 컬렉션 11품목 · 문의)
 styles.css          디자인 (딥 오션 네이비 + 아쿠아 민트 + 크림)
 app.js              상품 데이터(11품목) + 필터 · 상세 모달 · 메뉴
 assets/img/         웹용으로 최적화한 이미지 (카드 720×900, 갤러리 최대 1200px)
+assets/img/logo-*   ΛVYVΛ 새 로고 (다이버 Y 워드마크 · 만타+다이버 엠블럼, 투명 PNG)
 assets/og-avyva.jpg 카톡·SNS 공유용 카드 이미지 (1200×630)
-assets/favicon.svg  파비콘
-tools/build_assets.py  원본 이미지 → 웹용 이미지 빌드 스크립트
+assets/icon-512.png, assets/apple-touch-icon.png  파비콘 (만타 심볼)
+tools/build_assets.py       원본 이미지 → 웹용 이미지 빌드 스크립트
+tools/build_brand_assets.py 새 로고·에디토리얼 이미지 빌드 스크립트
 ```
 
 ## 고치는 법
@@ -41,6 +43,14 @@ python3 tools/build_assets.py
 ```
 
 새 사진으로 바꿀 때는 `build_assets.py`의 `ITEMS` 목록에서 원본 파일명만 고치면 됩니다.
+
+### 로고·브랜드 이미지
+새 로고(다이버 Y 워드마크, 만타+다이버 엠블럼)와 에디토리얼 이미지는
+`tools/build_brand_assets.py`가 만듭니다. 원본 경로는 스크립트 상단에 있습니다.
+
+```bash
+python3 tools/build_brand_assets.py
+```
 
 ### 배포
 `main` 브랜치에 푸시하면 GitHub Pages가 자동으로 다시 배포합니다(1~2분).

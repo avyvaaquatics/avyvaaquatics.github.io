@@ -18,8 +18,8 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hanjaecheon7-dotcom.github.io/AVYVA/assets/og-avyva.jpg">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="icon" href="assets/icon-512.png" type="image/png" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,24 +46,10 @@
 </head>
 <body>
 
-<!-- 로고 심볼 (ΛVYVΛ 워드마크) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="wordmark" viewBox="0 0 542 114">
-    <g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="butt" stroke-linejoin="miter">
-      <path d="M7 107 L51 7 L95 107"/>
-      <path d="M117 7 L161 107 L205 7"/>
-      <path d="M227 7 L271 55 L315 7"/>
-      <path d="M271 55 L271 107"/>
-      <path d="M337 7 L381 107 L425 7"/>
-      <path d="M447 107 L491 7 L535 107"/>
-    </g>
-  </symbol>
-</svg>
-
 <header class="header" id="header">
   <div class="header__in">
     <a class="brand" href="#top" aria-label="AVYVA 홈">
-      <svg class="brand__mark" viewBox="0 0 542 114" aria-hidden="true"><use href="#wordmark"/></svg>
+      <img class="brand__mark" src="assets/img/logo-wordmark-aqua.png" alt="" width="1600" height="740" fetchpriority="high">
       <span class="brand__tm">™</span>
     </a>
 
@@ -190,10 +176,64 @@
       </div>
 
       <div class="story__visual" data-reveal>
-        <div class="story__frame">
-          <img src="assets/img/brand-banner.jpg" width="860" height="1150" alt="ΛVYVΛ™ 워드마크 — Glide with the ocean, 프리다이빙의 모든 순간을 위한 브랜드" loading="lazy" decoding="async">
+        <div class="story__stack">
+          <figure class="brand-card">
+            <p class="brand-card__k">Brand identity<span>ΛVYVΛ™</span></p>
+            <img class="brand-card__emblem" src="assets/img/logo-emblem-aqua.png" width="1095" height="957" alt="ΛVYVΛ 엠블럼 — 만타와 다이버" loading="lazy" decoding="async">
+            <span class="brand-card__rule" aria-hidden="true"></span>
+            <figcaption class="brand-card__copy">
+              <p class="brand-card__tag">Glide with the ocean</p>
+              <p class="brand-card__sub">프리다이빙의 모든 순간을<br>위한 브랜드</p>
+            </figcaption>
+            <span class="brand-card__pill">Coming soon · 출시예정</span>
+          </figure>
+
+          <figure class="story-photo">
+            <img src="assets/img/story-diver.jpg" width="900" height="1125" alt="햇빛이 드는 수중에서 눈을 감고 미소 짓는 핑크 웻수트 다이버" loading="lazy" decoding="async">
+            <figcaption><span>02</span> Pink wetsuit · Underwater</figcaption>
+          </figure>
         </div>
-        <p class="story__cap">Brand identity — ΛVYVΛ™ · Aqua mint · Glide with the ocean</p>
+        <p class="story__cap">ΛVYVΛ™ — Aqua mint identity · Glide with the ocean</p>
+      </div>
+    </div>
+
+    <!-- EDITORIAL STRIP -->
+    <div class="editorial">
+      <div class="wrap">
+        <header class="editorial__head" data-reveal>
+          <div>
+            <p class="eyebrow eyebrow--aqua">Editorial — 02</p>
+            <h2 class="editorial__title">아쿠아 민트,<br>그리고 만타.</h2>
+          </div>
+          <p class="editorial__sub">브랜드의 두 원형 — 물속을 나는 만타와 그 옆에 선 다이버. 같은 아이덴티티를 니트 패치와 아트 프린트로 옮겼습니다.</p>
+        </header>
+
+        <div class="editorial__grid">
+          <figure class="ed ed--poster" data-reveal>
+            <img src="assets/img/editorial-manta-poster.jpg" width="845" height="1184" alt="딥 오션 네이비 배경에 아쿠아 민트 만타 레이 패턴과 ΛVYVΛ 워드마크를 담은 프리다이빙 아트 프린트" loading="lazy" decoding="async">
+            <figcaption><span>01</span>Manta study — art print</figcaption>
+          </figure>
+
+          <figure class="ed ed--beanie" data-reveal>
+            <img src="assets/img/05-2.jpg" width="720" height="900" alt="아쿠아 민트 자카드 니트 비니의 ΛVYVΛ 만타 패치 클로즈업" loading="lazy" decoding="async">
+            <figcaption><span>02</span>Knit beanie — patch</figcaption>
+          </figure>
+
+          <div class="ed--note" data-reveal>
+            <img class="ed-note__mark" src="assets/img/logo-manta-aqua.png" width="1000" height="583" alt="" loading="lazy" decoding="async">
+            <p class="ed-note__k">Aqua mint</p>
+            <p class="ed-note__t">물속과 물 밖을<br>잇는 하나의 톤.</p>
+            <p class="ed-note__tag">Glide with the ocean</p>
+            <p class="ed-note__d">ΛVYVΛ™ · #8FE7DD</p>
+            <div class="ed-note__palette" aria-hidden="true">
+              <span class="sw sw--ocean"></span>
+              <span class="sw sw--deep"></span>
+              <span class="sw sw--aqua"></span>
+              <span class="sw sw--mint"></span>
+              <span class="sw sw--ice"></span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -202,7 +242,7 @@
   <section class="collection" id="collection">
     <div class="wrap">
       <header class="section-head" data-reveal>
-        <p class="eyebrow">Collection — 02</p>
+        <p class="eyebrow">Collection — 03</p>
         <div class="section-head__row">
           <h2 class="h2">열한 개의 품목,<br>하나의 톤.</h2>
           <p class="section-head__sub">출시 예정 품목입니다. 카드를 눌러 이미지와 사양을 확인하세요. 실제 판매가와 옵션은 샘플 확정 후 스마트스토어에서 열립니다.</p>
@@ -406,7 +446,7 @@
   <section class="contact" id="contact">
     <div class="wrap">
       <header class="section-head section-head--light" data-reveal>
-        <p class="eyebrow eyebrow--aqua">Contact — 03</p>
+        <p class="eyebrow eyebrow--aqua">Contact — 04</p>
         <div class="section-head__row">
           <h2 class="h2">문의는 카톡이<br>가장 빠릅니다.</h2>
           <p class="section-head__sub">샘플·사이즈·단체 주문 문의를 받습니다. 출시 소식은 인스타그램과 스마트스토어에 먼저 올립니다.</p>
@@ -453,7 +493,7 @@
   <div class="wrap">
     <div class="footer__top">
       <a class="brand brand--dark" href="#top" aria-label="AVYVA 홈">
-        <svg class="brand__mark" viewBox="0 0 542 114" aria-hidden="true"><use href="#wordmark"/></svg>
+        <img class="brand__mark" src="assets/img/logo-wordmark-ink.png" alt="" width="1600" height="740" loading="lazy">
         <span class="brand__tm">™</span>
       </a>
       <nav class="footer__nav" aria-label="바닥 메뉴">
