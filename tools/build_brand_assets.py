@@ -121,19 +121,19 @@ def build_icons():
 
 
 def build_editorial():
-    """비니 패치 클로즈업(제품 갤러리 겸 에디토리얼) + 만타 아트 포스터."""
+    """비니 패치 클로즈업(브랜드 에디토리얼) + 만타 아트 포스터(딥 오션 민트)."""
     src = Image.open(BEANIE_SRC).convert("RGB")      # 720x1280
     w, h = src.size
     target_h = round(w * 5 / 4)
     top = max(0, min(h - target_h, 180))
     beanie = src.crop((0, top, w, top + target_h)).resize((720, 900), Image.LANCZOS)
-    path = os.path.join(OUT, "05-2.jpg")
+    path = os.path.join(OUT, "editorial-beanie-patch.jpg")
     beanie.save(path, "JPEG", quality=88, optimize=True, progressive=True)
-    print(f"  05-2.jpg: {beanie.size}, {os.path.getsize(path)//1024}KB")
+    print(f"  editorial-beanie-patch.jpg: {beanie.size}, {os.path.getsize(path)//1024}KB")
 
     poster = Image.open(POSTER_SRC).convert("RGB")
     path = os.path.join(OUT, "editorial-manta-poster.jpg")
-    poster.save(path, "JPEG", quality=90, optimize=True, progressive=True)
+    poster.save(path, "JPEG", quality=94, optimize=True, progressive=True)
     print(f"  editorial-manta-poster.jpg: {poster.size}, {os.path.getsize(path)//1024}KB")
 
 
