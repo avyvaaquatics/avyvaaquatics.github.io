@@ -422,6 +422,21 @@ svg{ display:block; }
     radial-gradient(46% 30% at 0% 96%, rgba(47,128,126,.10) 0%, rgba(47,128,126,0) 70%),
     var(--paper);
   padding:clamp(80px, 11vw, 150px) 0 0;
+  overflow:hidden;
+}
+.story::after{
+  content:"";
+  position:absolute;
+  width:clamp(280px, 36vw, 440px);
+  height:clamp(300px, 38vw, 480px);
+  right:-6%;
+  top:14%;
+  background:url("assets/img/hero-turtle.png") no-repeat center / contain;
+  opacity:.18;
+  pointer-events:none;
+  filter:drop-shadow(0 0 20px rgba(143,231,221,.35));
+  transform:rotate(-14deg);
+  z-index:0;
 }
 .story::before{
   content:""; position:absolute; left:0; right:0; top:0; height:1px;
