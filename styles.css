@@ -240,6 +240,84 @@ svg{ display:block; }
     radial-gradient(closest-side, rgba(201,246,239,.10), rgba(201,246,239,0)) 50% 104%/70vw 30vw no-repeat;
   filter:blur(10px);
 }
+
+/* 전체 만타 일러스트 패턴 배경 — 천천히 피어올랐다 사라짐 */
+.hero__pattern{
+  position:absolute; inset:0; pointer-events:none; z-index:1;
+  background:url("assets/img/hero-manta-pattern.png") center bottom/contain no-repeat;
+  opacity:0;
+  mix-blend-mode:screen;
+  filter:drop-shadow(0 0 32px rgba(143,231,221,.25));
+  animation:patternBreathe 14s ease-in-out infinite;
+}
+@keyframes patternBreathe{
+  0%, 100%{ opacity:0; transform:scale(.98); }
+  50%{ opacity:.22; transform:scale(1.02); }
+}
+
+/* 개별 유영 만타 실루엣 4마리 */
+.hero__mantas{
+  position:absolute; inset:0; pointer-events:none; z-index:1; overflow:hidden;
+}
+.manta{
+  position:absolute;
+  color:var(--mint);
+  opacity:0;
+  filter:drop-shadow(0 0 16px rgba(143,231,221,.4));
+  mix-blend-mode:screen;
+}
+/* 1번: 대형 만타, 좌하단에서 중앙 우상단으로 부드럽게 유영 */
+.manta--1{
+  width:clamp(160px, 20vw, 260px);
+  left:8%; bottom:14%;
+  animation:mantaSwim1 16s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+@keyframes mantaSwim1{
+  0%{ opacity:0; transform:translate3d(-40px, 30px, 0) rotate(-18deg) scale(.85); }
+  22%{ opacity:.35; }
+  50%{ opacity:.32; transform:translate3d(60px, -60px, 0) rotate(-12deg) scale(1); }
+  78%{ opacity:.15; }
+  100%{ opacity:0; transform:translate3d(140px, -130px, 0) rotate(-8deg) scale(1.08); }
+}
+/* 2번: 중형 만타, 우상단 배경에서 비스듬히 하강하며 나타났다 소멸 */
+.manta--2{
+  width:clamp(110px, 13vw, 170px);
+  right:16%; top:18%;
+  animation:mantaSwim2 18s cubic-bezier(.4, 0, .2, 1) 4s infinite;
+}
+@keyframes mantaSwim2{
+  0%{ opacity:0; transform:translate3d(50px, -30px, 0) rotate(165deg) scale(.8); }
+  25%{ opacity:.28; }
+  55%{ opacity:.24; transform:translate3d(-50px, 50px, 0) rotate(172deg) scale(1); }
+  80%{ opacity:.10; }
+  100%{ opacity:0; transform:translate3d(-110px, 110px, 0) rotate(180deg) scale(1.05); }
+}
+/* 3번: 소형 만타, 타이틀 글자 뒤편에서 깊은 심해처럼 아스라이 지나감 */
+.manta--3{
+  width:clamp(75px, 9vw, 120px);
+  left:28%; top:36%;
+  animation:mantaSwim3 13s ease-in-out 7s infinite;
+}
+@keyframes mantaSwim3{
+  0%{ opacity:0; transform:translate3d(-30px, 15px, 0) rotate(-35deg) scale(.7); }
+  30%{ opacity:.22; }
+  60%{ opacity:.20; transform:translate3d(40px, -35px, 0) rotate(-28deg) scale(.9); }
+  85%{ opacity:.08; }
+  100%{ opacity:0; transform:translate3d(90px, -70px, 0) rotate(-20deg) scale(1); }
+}
+/* 4번: 아담한 만타, 우하단 후드 사진 주변에서 유유히 선회 */
+.manta--4{
+  width:clamp(90px, 11vw, 145px);
+  right:8%; bottom:20%;
+  animation:mantaSwim4 15s ease-in-out 2s infinite;
+}
+@keyframes mantaSwim4{
+  0%{ opacity:0; transform:translate3d(30px, 40px, 0) rotate(-5deg) scale(.75); }
+  28%{ opacity:.30; }
+  58%{ opacity:.26; transform:translate3d(-40px, -30px, 0) rotate(-15deg) scale(1); }
+  82%{ opacity:.12; }
+  100%{ opacity:0; transform:translate3d(-80px, -75px, 0) rotate(-22deg) scale(1.06); }
+}
 .hero::after{
   /* 미세한 노이즈 */
   content:""; position:absolute; inset:0; pointer-events:none; opacity:.35;
