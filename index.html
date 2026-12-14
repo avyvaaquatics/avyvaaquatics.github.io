@@ -882,6 +882,20 @@
   </div>
 </div>
 
+<div class="zoombox" id="zoombox" role="dialog" aria-modal="true" aria-label="이미지 확대 보기" aria-hidden="true">
+  <button class="zoombox__close" id="zClose" aria-label="확대 닫기">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="zoombox__nav zoombox__nav--prev" id="zPrev" aria-label="이전 이미지">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <img class="zoombox__img" id="zImg" src="" alt="">
+  <button class="zoombox__nav zoombox__nav--next" id="zNext" aria-label="다음 이미지">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <span class="zoombox__count" id="zCount">1 / 1</span>
+</div>
+
 <script src="app.js" defer></script>
 </body>
 </html>

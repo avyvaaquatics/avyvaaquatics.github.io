@@ -788,7 +788,7 @@
     }
   })();
 
-  /* 다중 컬러 카드 자동 순환 (08 마스크, 29 안경 케이스) */
+  /* 다중 컬러 카드 자동 순환 (08 마스크, 24 스트랩, 29 안경 케이스) */
   document.querySelectorAll('.card__media--cycle').forEach(function (box, idx) {
     var imgs = box.querySelectorAll('img');
     if (imgs.length < 2) return;
@@ -801,4 +801,56 @@
       }, 2400);
     }, idx * 800);
   });
+
+  /* 전체 화면 확대 보기 (Zoombox) */
+  var zb = $('#zoombox');
+  var zImg = $('#zImg');
+  var zPrev = $('#zPrev');
+  var zNext = $('#zNext');
+  var zClose = $('#zClose');
+  var zCount = $('#zCount');
+  if (zb && zImg) {
+    function syncZoom() {
+      var p = current.product;
+      if (!p) return;
+      var pair = p.images[current.index];
+      zImg.src = pair[0];
+      zImg.alt = pair[1];
+      zCount.textContent = (current.index + 1) + ' / ' + p.images.length;
+      var one = p.images.length <= 1;
+      zPrev.hidden = one;
+      zNext.hidden = one;
+    }
+    function openZoom() {
+      if (!current.product) return;
+      syncZoom();
+      zb.classList.add('is-open');
+      zb.setAttribute('aria-hidden', 'false');
+    }
+    function closeZoom() {
+      zb.classList.remove('is-open');
+      zb.setAttribute('aria-hidden', 'true');
+    }
+    elImg.addEventListener('click', openZoom);
+    zClose.addEventListener('click', closeZoom);
+    zb.addEventListener('click', function (e) {
+      if (e.target === zb) closeZoom();
+    });
+    zPrev.addEventListener('click', function (e) { e.stopPropagation(); showImage(current.index - 1); syncZoom(); });
+    zNext.addEventListener('click', function (e) { e.stopPropagation(); showImage(current.index + 1); syncZoom(); });
+    var zsx = null;
+    zb.addEventListener('touchstart', function (e) { zsx = e.touches[0].clientX; }, { passive: true });
+    zb.addEventListener('touchend', function (e) {
+      if (zsx === null) return;
+      var dx = e.changedTouches[0].clientX - zsx;
+      zsx = null;
+      if (Math.abs(dx) > 40) { showImage(current.index + (dx < 0 ? 1 : -1)); syncZoom(); }
+    }, { passive: true });
+    document.addEventListener('keydown', function (e) {
+      if (!zb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { e.stopImmediatePropagation(); closeZoom(); }
+      else if (e.key === 'ArrowRight') { showImage(current.index + 1); syncZoom(); }
+      else if (e.key === 'ArrowLeft')  { showImage(current.index - 1); syncZoom(); }
+    }, true);
+  }
 })();
