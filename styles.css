@@ -944,7 +944,7 @@ svg{ display:block; }
 .gallery__stage{
   position:relative; min-height:0;
   display:flex; align-items:center; justify-content:center;
-  padding:clamp(16px, 3vw, 36px);
+  padding:clamp(10px, 1.8vw, 22px);
 }
 .gallery__stage img{
   width:100%; height:100%; object-fit:contain;
@@ -1056,13 +1056,19 @@ svg{ display:block; }
   .brand__mark{ height:36px; }
   .modal{ padding:0; }
   .modal__panel{
-    grid-template-columns:1fr;
+    display:block;
     width:100%; height:100%;
+    overflow-y:auto; overscroll-behavior:contain;
     border-radius:0;
   }
-  .modal__gallery{ height:42vh; min-height:250px; }
-  .gallery__stage{ padding:16px 34px; }
-  .modal__info{ padding:26px 20px 40px; }
+  .modal__close{ position:fixed; right:14px; top:14px; }
+  .modal__gallery{ height:auto; min-height:0; }
+  .gallery__stage{
+    width:100%; aspect-ratio:4 / 5; max-height:74vh;
+    padding:0;
+  }
+  .gallery__bar{ padding:10px 16px 14px; }
+  .modal__info{ overflow-y:visible; padding:24px 20px 44px; }
   .channels{ grid-template-columns:1fr; }
 }
 
