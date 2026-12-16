@@ -86,6 +86,42 @@
         ['assets/img/33-3.jpg', 'AVYVA BY THE SEA 머스타드 옐로우 플랫 로고']
       ]
     },
+    '34': {
+      cat: 'BY THE SEA · 워시드 민트',
+      price: [168000, 139000],
+      name: 'BY THE SEA 워시드 민트 시리즈',
+      head: '코튼 워시드 민트 로고 · Diving is Art (Mint Drop)',
+      sub: '볼캡 바디는 워시드 민트 그대로 유지하고, 로고 컬러만 코튼 워시드 민트(#3E9B8C)로 바꿔 비니 · 드립 반팔티 & 차콜 후드 · 크라프트 패키지까지 통일한 시리즈입니다.',
+      features: [
+        ['워시드 민트 로고', '청키한 손글씨풍 AVYVA BY THE SEA (#3E9B8C) 워시드 민트 로고 및 입체 자수 통일.'],
+        ['풀 컬렉션 4종', '워시드 민트 볼캡 + 골지 니트 비니 + 오프화이트 드립 반팔티 + 차콜 워시드 후드티.'],
+        ['전용 드립 패키지', '크라프트 봉투 위 민트 소스 드립 씰 스티커와 감사 미니 카드 동봉.']
+      ],
+      specs: [['시그니처 컬러', '코튼 워시드 민트 (#3E9B8C)'], ['구성', '볼캡 · 비니 · 반팔티 · 후드 · 크라프트 패키지'], ['상태', 'Mint Drop · 제작 준비 중']],
+      images: [
+        ['assets/img/34-1.jpg', 'Diving is Art · Mint Drop 컬렉션 포스터'],
+        ['assets/img/34-2.jpg', 'AVYVA BY THE SEA 워시드 민트 드립 패키지 세트'],
+        ['assets/img/34-3.jpg', 'AVYVA BY THE SEA 워시드 민트 플랫 로고']
+      ]
+    },
+    '35': {
+      cat: 'BY THE SEA · 퍼플',
+      price: [168000, 139000],
+      name: 'BY THE SEA 퍼플 시리즈',
+      head: '워시드 퍼플 로고 · Diving is Art (Purple Drop)',
+      sub: '볼캡 바디는 워시드 민트 그대로 유지하고, 로고 컬러만 워시드 퍼플(#8A6BB8)로 바꿔 비니 · 드립 반팔티 & 차콜 후드 · 크라프트 패키지까지 통일한 시리즈입니다.',
+      features: [
+        ['워시드 퍼플 로고', '청키한 손글씨풍 AVYVA BY THE SEA (#8A6BB8) 퍼플 로고 및 입체 자수 통일.'],
+        ['풀 컬렉션 4종', '워시드 민트 볼캡 + 골지 니트 비니 + 오프화이트 드립 반팔티 + 차콜 워시드 후드티.'],
+        ['전용 드립 패키지', '크라프트 봉투 위 퍼플 소스 드립 씰 스티커와 감사 미니 카드 동봉.']
+      ],
+      specs: [['시그니처 컬러', '워시드 퍼플 (#8A6BB8)'], ['구성', '볼캡 · 비니 · 반팔티 · 후드 · 크라프트 패키지'], ['상태', 'Purple Drop · 제작 준비 중']],
+      images: [
+        ['assets/img/35-1.jpg', 'Diving is Art · Purple Drop 컬렉션 포스터'],
+        ['assets/img/35-2.jpg', 'AVYVA BY THE SEA 퍼플 드립 패키지 세트'],
+        ['assets/img/35-3.jpg', 'AVYVA BY THE SEA 퍼플 플랫 로고']
+      ]
+    },
     '05': {
       cat: '모자·비니',
       price: [39000, 32000],
