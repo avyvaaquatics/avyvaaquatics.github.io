@@ -436,30 +436,13 @@ svg{ display:block; }
 /* ---------- STORY ---------- */
 .story{
   position:relative;
-  background:
-    radial-gradient(58% 44% at 92% 8%, rgba(143,231,221,.20) 0%, rgba(143,231,221,0) 68%),
-    radial-gradient(46% 30% at 0% 96%, rgba(47,128,126,.10) 0%, rgba(47,128,126,0) 70%),
-    var(--paper);
-  padding:clamp(80px, 11vw, 150px) 0 0;
+  background:#061B29;
+  padding:0;
   overflow:hidden;
 }
-.story::after{
-  content:"";
-  position:absolute;
-  width:clamp(280px, 36vw, 440px);
-  height:clamp(300px, 38vw, 480px);
-  right:-6%;
-  top:14%;
-  background:url("assets/img/hero-turtle.png") no-repeat center / contain;
-  opacity:.18;
-  pointer-events:none;
-  filter:drop-shadow(0 0 20px rgba(143,231,221,.35));
-  transform:rotate(-14deg);
-  z-index:0;
-}
 .story::before{
-  content:""; position:absolute; left:0; right:0; top:0; height:1px;
-  background:linear-gradient(90deg, rgba(47,128,126,0) 0%, var(--mint-line-ink) 22%, var(--mint-line-ink) 78%, rgba(47,128,126,0) 100%);
+  content:""; position:absolute; left:0; right:0; top:0; height:1px; z-index:2;
+  background:linear-gradient(90deg, rgba(47,128,126,0) 0%, var(--mint-line) 22%, var(--mint-line) 78%, rgba(47,128,126,0) 100%);
 }
 .story__grid{
   display:grid; grid-template-columns:1.05fr .95fr;
@@ -577,10 +560,10 @@ svg{ display:block; }
 
 .story__cap{ margin:22px 0 0; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
 
-/* ---------- EDITORIAL STRIP (스토리 하단 브랜드 밴드) ---------- */
+/* ---------- EDITORIAL STRIP (스토리 통합 브랜드 밴드) ---------- */
 .editorial{
-  margin-top:clamp(64px, 8vw, 110px);
-  padding:clamp(44px, 6vw, 78px) 0 clamp(52px, 7vw, 88px);
+  margin-top:0;
+  padding:clamp(56px, 7vw, 96px) 0 clamp(56px, 7vw, 92px);
   background:
     radial-gradient(58% 52% at 88% 2%, rgba(143,231,221,.22) 0%, rgba(143,231,221,0) 62%),
     radial-gradient(52% 44% at 0% 100%, rgba(47,128,126,.42) 0%, rgba(47,128,126,0) 68%),
@@ -621,6 +604,58 @@ svg{ display:block; }
 .ed--poster img{
   border:clamp(5px, .65vw, 9px) solid var(--paper);
   box-shadow:0 30px 64px rgba(0,0,0,.44);
+}
+.ed-poster__wrap{
+  position:relative;
+  overflow:hidden;
+}
+.ed-poster__overlay{
+  position:absolute;
+  inset:auto clamp(5px, .65vw, 9px) clamp(5px, .65vw, 9px) clamp(5px, .65vw, 9px);
+  padding:clamp(46px, 7vw, 84px) clamp(18px, 2.6vw, 30px) clamp(18px, 2.6vw, 28px);
+  background:linear-gradient(180deg, rgba(5,20,31,0) 0%, rgba(5,20,31,.80) 34%, rgba(4,16,26,.95) 100%);
+  color:#fff;
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity 1s ease .4s, transform 1s ease .4s;
+  pointer-events:none;
+}
+.ed--poster.is-in .ed-poster__overlay{
+  opacity:1;
+  transform:none;
+}
+.ed-poster__title{
+  margin:0;
+  font-size:clamp(19px, 2.1vw, 27px);
+  font-weight:400;
+  line-height:1.35;
+  letter-spacing:-.025em;
+  color:#F2FCFA;
+  text-shadow:0 2px 12px rgba(0,0,0,.55);
+}
+.ed-poster__list{
+  list-style:none;
+  margin:clamp(14px, 1.8vw, 22px) 0 0;
+  padding:clamp(12px, 1.4vw, 16px) 0 0;
+  border-top:1px solid rgba(143,231,221,.28);
+  display:grid;
+  gap:8px;
+}
+.ed-poster__list li{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  font-size:clamp(12.5px, 1.1vw, 14px);
+  font-weight:700;
+  color:var(--mint);
+  letter-spacing:-.01em;
+}
+.ed-poster__list span{
+  font-family:var(--serif);
+  font-size:12px;
+  font-weight:400;
+  color:rgba(201,246,239,.65);
+  letter-spacing:.08em;
 }
 .ed--beanie img{
   aspect-ratio:4/5; object-fit:cover;
