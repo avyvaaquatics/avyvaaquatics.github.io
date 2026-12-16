@@ -72,22 +72,21 @@
       cat: 'BY THE SEA 시리즈',
       price: [168000, 139000],
       name: 'BY THE SEA 3컬러 시리즈',
-      head: '머스타드 옐로우 · 워시드 민트 · 퍼플 · Diving is Art',
-      sub: '볼캡 바디는 워시드 민트 그대로 두고, 로고와 소스 드립 컬러를 머스타드 옐로우(#DCAB22) · 코튼 워시드 민트(#3E9B8C) · 워시드 퍼플(#8A6BB8) 3가지로 전개한 BY THE SEA 풀 컬렉션 시리즈입니다.',
+      head: 'Coral Mint · Boxfish Mustard · Nudibranch Purple',
+      sub: '바다 생물에서 영감을 받은 3가지 컬러 스토리입니다. 산호초의 코랄 민트(#3E9B8C), 노란 거북복어의 머스타드 옐로우(#DCAB22), 보랏빛 갯민숭달팽이의 퍼플(#8A6BB8)을 워시드 민트 볼캡과 드립 패키지로 풀어냈습니다. (핑크 비치는 다음 드랍 출시 예정)',
       features: [
-        ['3가지 로고 컬러', '머스타드 옐로우, 워시드 민트, 퍼플 중 선택 가능. 볼캡 바디는 시그니처 워시드 민트 공통.'],
-        ['풀 컬렉션 4종', '워시드 민트 볼캡 + 골지 니트 비니 + 오프화이트 드립 반팔티 + 차콜 워시드 후드티.'],
-        ['전용 드립 패키지', '크라프트 봉투 위 컬러별 소스 드립 씰 스티커와 감사 미니 카드 동봉.']
+        ['01 코랄 민트 · 산호', 'Shallow Reef Breath — 얕은 산호초가 햇빛을 받아 숨 쉬는 빛깔 (#3E9B8C).'],
+        ['02 박스피쉬 머스타드 · 거북복어', 'A Spoonful of Ocean Mustard — 바다 위 머스타드 한 스푼, 노란 거북복어 (#DCAB22).'],
+        ['03 누디브랜치 퍼플 · 갯민숭달팽이', 'Hidden Jewel of the Deep — 다이버들이 만나면 반가운 보랏빛 바다 보석 (#8A6BB8).']
       ],
-      specs: [['컬러', '머스타드 옐로우 · 워시드 민트 · 퍼플'], ['구성', '볼캡 · 비니 · 반팔티 · 후드 · 크라프트 패키지'], ['상태', '3 Color Drop · 제작 준비 중']],
+      specs: [['컬러', '코랄 민트 · 머스타드 옐로우 · 퍼플'], ['구성', '볼캡 · 비니 · 반팔티 · 후드 · 크라프트 패키지'], ['상태', 'Color Story · 제작 준비 중 (핑크 비치 추후 출시)']],
       images: [
-        ['assets/img/33-all.jpg', 'BY THE SEA 3컬러 시리즈 한눈에 보기'],
-        ['assets/img/33-1.jpg', 'Mustard Drop 컬렉션 포스터'],
-        ['assets/img/33-2.jpg', '머스타드 옐로우 드립 패키지 세트'],
-        ['assets/img/34-1.jpg', 'Mint Drop 컬렉션 포스터'],
-        ['assets/img/34-2.jpg', '워시드 민트 드립 패키지 세트'],
-        ['assets/img/35-1.jpg', 'Purple Drop 컬렉션 포스터'],
-        ['assets/img/35-2.jpg', '퍼플 드립 패키지 세트']
+        ['assets/img/33-story.jpg', 'BY THE SEA 컬러 스토리 포스터 (Coral Mint · Boxfish Mustard · Nudibranch Purple)'],
+        ['assets/img/34-2.jpg', '01 코랄 민트 드립 패키지 세트'],
+        ['assets/img/33-2.jpg', '02 박스피쉬 머스타드 드립 패키지 세트'],
+        ['assets/img/35-2.jpg', '03 누디브랜치 퍼플 드립 패키지 세트'],
+        ['assets/img/33-stickers.jpg', '3컬러 해양 생물 스티커 & 직조 라벨 시안'],
+        ['assets/img/33-all.jpg', '3컬러 룩북 & 패키지 한눈에 보기']
       ]
     },
     '05': {
