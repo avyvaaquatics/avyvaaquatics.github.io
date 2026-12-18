@@ -898,6 +898,70 @@
     }, idx * 800);
   });
 
+  /* 보트 코트 컬러 변형: 스와치 선택 + 자동 순환 */
+  $$('.card--variants').forEach(function (card) {
+    var imgs = $$('.card__media--variants img', card);
+    var swatches = $$('[data-variant]', card);
+    var links = $$('[data-variant-link]', card);
+    var elName = $('[data-variant-name]', card);
+    var elLine = $('[data-variant-line]', card);
+    var elOld = $('[data-variant-price-old]', card);
+    var elPrice = $('[data-variant-price]', card);
+    if (imgs.length < 2 || swatches.length !== imgs.length) return;
+
+    var cur = 0;
+    var visible = true;
+    var hovering = false;
+    var pauseUntil = 0;
+
+    function show(i) {
+      cur = (i + swatches.length) % swatches.length;
+      var d = swatches[cur].dataset;
+      imgs.forEach(function (img, n) { img.classList.toggle('is-active', n === cur); });
+      swatches.forEach(function (b, n) {
+        b.classList.toggle('is-on', n === cur);
+        b.setAttribute('aria-pressed', String(n === cur));
+      });
+      if (elName) elName.textContent = d.name;
+      if (elLine) elLine.textContent = d.line;
+      if (elOld) elOld.textContent = d.priceOld;
+      if (elPrice) elPrice.textContent = d.price;
+      card.dataset.id = d.id;
+      links.forEach(function (a) {
+        a.dataset.open = d.id;
+        a.setAttribute('href', '#piece-' + d.id);
+      });
+    }
+
+    swatches.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        show(i);
+        pauseUntil = Date.now() + 8000; /* 수동 선택 후 8초 쉬고 자동 순환 재개 */
+      });
+    });
+
+    card.addEventListener('mouseenter', function () { hovering = true; });
+    card.addEventListener('mouseleave', function () { hovering = false; });
+    card.addEventListener('focusin', function () { hovering = true; });
+    card.addEventListener('focusout', function () { hovering = false; });
+
+    if ('IntersectionObserver' in window) {
+      visible = false;
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+      }, { threshold: 0.2 }).observe(card);
+    }
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) {
+      setInterval(function () {
+        if (!visible || hovering || document.hidden || Date.now() < pauseUntil) return;
+        if (modal.classList.contains('is-open')) return;
+        show(cur + 1);
+      }, 2800);
+    }
+  });
+
   /* 전체 화면 확대 보기 (Zoombox) */
   var zb = $('#zoombox');
   var zImg = $('#zImg');
