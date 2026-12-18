@@ -898,8 +898,8 @@
     }, idx * 800);
   });
 
-  /* 보트 코트 컬러 변형: 스와치 선택 + 자동 순환 */
-  $$('.card--variants').forEach(function (card) {
+  /* 컬러 변형 카드(보트 코트·터틀 자수 후디): 스와치 선택 + 자동 순환 */
+  $$('.card--variants').forEach(function (card, cardIdx) {
     var imgs = $$('.card__media--variants img', card);
     var swatches = $$('[data-variant]', card);
     var links = $$('[data-variant-link]', card);
@@ -954,11 +954,13 @@
 
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduced) {
-      setInterval(function () {
-        if (!visible || hovering || document.hidden || Date.now() < pauseUntil) return;
-        if (modal.classList.contains('is-open')) return;
-        show(cur + 1);
-      }, 2800);
+      setTimeout(function () {
+        setInterval(function () {
+          if (!visible || hovering || document.hidden || Date.now() < pauseUntil) return;
+          if (modal.classList.contains('is-open')) return;
+          show(cur + 1);
+        }, 2800);
+      }, cardIdx * 1400); /* 카드끼리 동시에 바뀌지 않도록 시작 시점 엇갈림 */
     }
   });
 
